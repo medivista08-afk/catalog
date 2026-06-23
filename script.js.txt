@@ -1,0 +1,208 @@
+const ENQUIRY_LINK = "https://signal.me/#eu/gQI5FcphM8WORXr0ize-P33ghUTwsgPMR5iFIyMph9L5vthaIkJK8rR_effA3sHU";
+let catalogProducts = [];
+let activeCategoryFilter = "all";
+
+document.addEventListener("DOMContentLoaded", () => {
+  initApp();
+});
+
+async function initApp() {
+  // Loading Animation Execution
+  const loader = document.getElementById("loader");
+  
+  try {
+    const response = await fetch("products.json");
+    catalogProducts = await response.json();
+    renderCatalogMatrix(catalogProducts);
+  } catch (error) {
+    console.error("System Error Loading Core Repository:", error);
+  } finally {
+    if (loader) loader.classList.add("hidden");
+  }
+
+  registerUserInteractions();
+}
+
+function registerUserInteractions() {
+  const searchInput = document.getElementById("searchInput");
+  const clearSearchBtn = document.getElementById("clearSearchBtn");
+  const filterTrack = document.getElementById("filterTrack");
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  const backToTop = document.getElementById("backToTop");
+  const modalCloseBtn = document.getElementById("modalCloseBtn");
+  const modalOverlay = document.getElementById("productModal");
+
+  // Live Search Input Event Listener
+  searchInput.addEventListener("input", () => {
+    executeCombinedFiltering();
+    renderAutoSuggestions();
+  });
+
+  clearSearchBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    executeCombinedFiltering();
+    renderAutoSuggestions();
+  });
+
+  // Category Filter Controls
+  filterTrack.addEventListener("click", (e) => {
+    const targetButton = e.target.closest(".filter-btn");
+    if (!targetButton) return;
+
+    document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+    targetButton.classList.add("active");
+    activeCategoryFilter = targetButton.getAttribute("data-category");
+
+    executeCombinedFiltering();
+  });
+
+  // Mobile Menu Controls
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+    menuToggle.classList.toggle("open");
+  });
+
+  // Track Back-to-Top Scrolling Mechanics
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 400) {
+      backToTop.style.display = "block";
+    } else {
+      backToTop.style.display = "none";
+    }
+  });
+
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // Modal Closures
+  modalCloseBtn.addEventListener("click", () => modalOverlay.classList.remove("open"));
+  modalOverlay.addEventListener("click", (e) => {
+    if (e.target === modalOverlay) modalOverlay.classList.remove("open");
+  });
+}
+
+function executeCombinedFiltering() {
+  const searchInput = document.getElementById("searchInput");
+  const clearSearchBtn = document.getElementById("clearSearchBtn");
+  const term = searchInput.value.toLowerCase().trim();
+
+  // Clear Button UI management
+  clearSearchBtn.style.display = term ? "block" : "none";
+
+  const matchedSubset = catalogProducts.filter(item => {
+    const belongsToCategory = (activeCategoryFilter === "all" || item.category === activeCategoryFilter);
+    const matchesSearchTerm = !term || 
+      item.name.toLowerCase().includes(term) ||
+      item.brand.toLowerCase().includes(term) ||
+      item.composition.toLowerCase().includes(term) ||
+      item.category.toLowerCase().includes(term) ||
+      item.strength.toLowerCase().includes(term);
+
+    return belongsToCategory && matchesSearchTerm;
+  });
+
+  renderCatalogMatrix(matchedSubset, term);
+}
+
+function renderAutoSuggestions() {
+  const input = document.getElementById("searchInput").value.toLowerCase().trim();
+  const box = document.getElementById("suggestionsBox");
+
+  if (!input) {
+    box.style.display = "none";
+    return;
+  }
+
+  const variations = new Set();
+  catalogProducts.forEach(p => {
+    if (p.name.toLowerCase().includes(input)) variations.add(p.name);
+    if (p.composition.toLowerCase().includes(input)) variations.add(p.composition);
+  });
+
+  const uniqueList = Array.from(variations).slice(0, 6);
+
+  if (uniqueList.length === 0) {
+    box.style.display = "none";
+    return;
+  }
+
+  box.innerHTML = uniqueList.map(item => `<div class="suggestion-item">${item}</div>`).join('');
+  box.style.display = "block";
+
+  box.querySelectorAll(".suggestion-item").forEach(el => {
+    el.addEventListener("click", () => {
+      document.getElementById("searchInput").value = el.innerText;
+      box.style.display = "none";
+      executeCombinedFiltering();
+    });
+  });
+}
+
+function highlightMatches(text, searchWord) {
+  if (!searchWord) return text;
+  const regex = new RegExp(`(${escapeRegExp(searchWord)})`, 'gi');
+  return text.replace(regex, `<span class="highlight">$1</span>`);
+}
+
+function escapeRegExp(string) {
+  return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function renderCatalogMatrix(products, searchWord = "") {
+  const targetGrid = document.getElementById("productsGrid");
+  
+  if (products.length === 0) {
+    targetGrid.innerHTML = `
+      <div style="grid-column: 1/-1; text-align: center; padding: 4rem 2rem; color: var(--text-muted);">
+        <h3>No Portfolio Items Found</h3>
+        <p>Refine your active keyword search properties or selection constraints.</p>
+      </div>`;
+    return;
+  }
+
+  targetGrid.innerHTML = products.map(item => `
+    <div class="product-card">
+      <div>
+        <img src="medivista logo.jpeg" class="card-logo-placeholder" alt="MEDIVISTA">
+        <span class="card-cat">${highlightMatches(item.category, searchWord)}</span>
+        <h4 class="card-title">${highlightMatches(item.name, searchWord)}</h4>
+        <div class="card-brand">Brand: ${highlightMatches(item.brand, searchWord)}</div>
+        <div class="card-comp">${highlightMatches(item.composition, searchWord)}</div>
+        <p class="card-desc">${item.description}</p>
+      </div>
+      <div class="card-actions">
+        <button class="card-btn btn-details" onclick="triggerProductDetailsModal('${item.id}')">View Details</button>
+        <a href="${ENQUIRY_LINK}" target="_blank" class="card-btn btn-enquiry">Send Enquiry</a>
+      </div>
+    </div>
+  `).join('');
+}
+
+function triggerProductDetailsModal(productId) {
+  const item = catalogProducts.find(p => p.id === productId);
+  if (!item) return;
+
+  const targetBody = document.getElementById("modalBody");
+  targetBody.innerHTML = `
+    <h3>${item.name}</h3>
+    <div style="color: var(--teal-accent); font-weight:600; margin-bottom:1rem;">${item.composition}</div>
+    <p style="color: var(--text-muted); line-height:1.6;">${item.description}</p>
+    
+    <div class="modal-meta-grid">
+      <div class="meta-item"><strong>Brand Matrix:</strong> ${item.brand}</div>
+      <div class="meta-item"><strong>Therapeutic Mass:</strong> ${item.strength}</div>
+      <div class="meta-item"><strong>Packaging Unit:</strong> ${item.packaging}</div>
+      <div class="meta-item"><strong>Systemic Class:</strong> ${item.category}</div>
+    </div>
+
+    <div style="margin-top: 1.5rem; padding: 1rem; background: #f0fdfa; border-radius: var(--radius-md); font-size: 0.95rem;">
+      <strong>Clinical Indication:</strong> ${item.therapeutic_use}
+    </div>
+
+    <a href="${ENQUIRY_LINK}" target="_blank" class="btn-enquiry" style="text-decoration:none;">Send Enquiry via Secure Signal Channel</a>
+  `;
+
+  document.getElementById("productModal").classList.add("open");
+}

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEDIVISTA EXPORTS | Global Pharmaceutical Catalog</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Loading Animation Overlay -->
+  <div class="loader-overlay" id="loader">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo-area">
+        <img src="medivista logo.jpeg" alt="MEDIVISTA EXPORTS" class="company-logo">
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#catalog">Products</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="menu-toggle" id="menuToggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="home">
+    <div class="hero-content">
+      <img src="medivista logo.jpeg" alt="MEDIVISTA EXPORTS" class="hero-center-logo">
+      <h1>Global Pharmaceutical Export & Dropshipping Solutions</h1>
+      <p>Trusted Worldwide Pharmaceutical Export Partner</p>
+      <div class="hero-actions">
+        <a href="#catalog" class="btn btn-primary">Browse Products</a>
+        <a href="#contact" class="btn btn-secondary">Contact Us</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Discovery Hub: Search & Categories -->
+  <section class="discovery-hub" id="categories">
+    <div class="section-container">
+      <div class="search-wrapper">
+        <h2>Search Comprehensive Inventory</h2>
+        <div class="search-bar-box">
+          <input type="text" id="searchInput" placeholder="Search by product name, brand, composition, category, or strength...">
+          <button class="clear-search" id="clearSearchBtn">&times;</button>
+          <div class="suggestions-box" id="suggestionsBox"></div>
+        </div>
+      </div>
+
+      <div class="filter-wrapper">
+        <h3>Filter By Therapeutic Class</h3>
+        <div class="filter-track" id="filterTrack">
+          <button class="filter-btn active" data-category="all">All Portfolios</button>
+          <button class="filter-btn" data-category="Pharmaceutical Tablets">Pharmaceutical Tablets</button>
+          <button class="filter-btn" data-category="Pharmaceutical Medicines">Pharmaceutical Medicines</button>
+          <button class="filter-btn" data-category="Steroids">Steroids</button>
+          <button class="filter-btn" data-category="ED Products">ED Products</button>
+          <button class="filter-btn" data-category="Antibiotic Drugs">Antibiotic Drugs</button>
+          <button class="filter-btn" data-category="Antidepressants">Antidepressants</button>
+          <button class="filter-btn" data-category="Pain Relief">Pain Relief</button>
+          <button class="filter-btn" data-category="Pain Killers">Pain Killers</button>
+          <button class="filter-btn" data-category="Anti Cancer">Anti Cancer</button>
+          <button class="filter-btn" data-category="Anti HIV">Anti HIV</button>
+          <button class="filter-btn" data-category="Skin Care">Skin Care</button>
+          <button class="filter-btn" data-category="Anti Anxiety">Anti Anxiety</button>
+          <button class="filter-btn" data-category="Capsules">Capsules</button>
+          <button class="filter-btn" data-category="Antifungal">Antifungal</button>
+          <button class="filter-btn" data-category="Hypertension">Hypertension</button>
+          <button class="filter-btn" data-category="Weight Loss">Weight Loss</button>
+          <button class="filter-btn" data-category="Hair Care">Hair Care</button>
+          <button class="filter-btn" data-category="Sildenafil Tablets">Sildenafil Tablets</button>
+          <button class="filter-btn" data-category="Antibacterial">Antibacterial</button>
+          <button class="filter-btn" data-category="Antiviral">Antiviral</button>
+          <button class="filter-btn" data-category="Women's Health">Women's Health</button>
+          <button class="filter-btn" data-category="Cardiac Care">Cardiac Care</button>
+          <button class="filter-btn" data-category="Diabetes">Diabetes</button>
+          <button class="filter-btn" data-category="New Products">New Products</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Matrix Display -->
+  <section class="catalog-display" id="catalog">
+    <div class="section-container">
+      <div class="products-grid" id="productsGrid">
+        <!-- Generated Dynamically via Javascript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section class="about-us" id="about">
+    <div class="section-container">
+      <h2>About Us</h2>
+      <div class="about-content">
+        <p>We are a leading India-based pharmaceutical exporter and dropshipping partner committed to providing high-quality healthcare products to customers and businesses worldwide. With a strong network of licensed manufacturers and suppliers, we specialize in sourcing and delivering a wide range of pharmaceutical products, including generic medicines, branded medications, healthcare supplements, and wellness products.</p>
+        <p>Our mission is to make reliable and affordable healthcare accessible across global markets by ensuring strict quality standards, regulatory compliance, and efficient logistics. We work closely with trusted pharmaceutical manufacturers to guarantee the authenticity, safety, and effectiveness of every product we supply.</p>
+        <p>As a dedicated dropshipping partner, we offer seamless order fulfillment services, enabling pharmacies, online stores, healthcare distributors, and entrepreneurs to expand their business without the burden of maintaining inventory. Our streamlined supply chain, secure packaging, and worldwide shipping capabilities ensure timely and confidential delivery to customers across the globe.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Integration -->
+  <section class="contact-hub" id="contact">
+    <div class="section-container">
+      <h2>Global Communication Channels</h2>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="icon">✉️</div>
+          <h3>Email Operations</h3>
+          <p><a href="mailto:medivista08@gmail.com">medivista08@gmail.com</a></p>
+        </div>
+        <div class="contact-card">
+          <div class="icon">💬</div>
+          <h3>Signal Encrypted</h3>
+          <p><a href="https://signal.me/#p/+919529606796" target="_blank">+91 9529606796</a></p>
+        </div>
+        <div class="contact-card">
+          <div class="icon">📸</div>
+          <h3>Instagram Network</h3>
+          <p><a href="https://www.instagram.com/medivista08" target="_blank">@medivista08</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Modal -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-card">
+      <button class="modal-close" id="modalCloseBtn">&times;</button>
+      <div class="modal-body" id="modalBody">
+        <!-- Content injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Back To Top Button -->
+  <button class="back-to-top" id="backToTop">↑</button>
+
+  <!-- Structural Corporate Footer -->
+  <footer>
+    <div class="section-container footer-layout">
+      <div class="footer-brand">
+        <img src="medivista logo.jpeg" alt="MEDIVISTA EXPORTS" class="footer-logo">
+        <p>Connecting supply corridors with therapeutic certainty. Global pharmaceutical export and secure dropshipping operations.</p>
+      </div>
+      <div class="footer-contact-info">
+        <h4>Corporate Coordinates</h4>
+        <p><strong>Email:</strong> medivista08@gmail.com</p>
+        <p><strong>Signal:</strong> +91 9529606796</p>
+        <p><strong>Instagram:</strong> <a href="https://www.instagram.com/medivista08" target="_blank" style="color: var(--teal-accent);">@medivista08</a></p>
+      </div>
+    </div>
+    <div class="copyright-bar">
+      &copy; 2026 MEDIVISTA EXPORTS. All Rights Reserved. Pure Distribution Integrity.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
